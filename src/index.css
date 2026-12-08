@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #4338CA;
+  --color-primary-dark: #312E81;
+  --color-secondary: #6366F1;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text: #1E293B;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bg-campus-canvas {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(at 0% 0%, rgb(224 231 255 / 0.55) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgb(224 242 254 / 0.5) 0px, transparent 48%);
+}
+
+.btn-primary-gradient {
+  background-image: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+  box-shadow: 0 4px 12px -4px rgb(67 56 202 / 0.38);
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) {
+  .btn-primary-gradient:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 16px -4px rgb(67 56 202 / 0.45);
+  }
+}
+
+.card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid rgb(226 232 240 / 0.9);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.card-interactive {
+  background-color: var(--color-surface);
+  border: 1px solid rgb(226 232 240 / 0.9);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .card-interactive:hover {
+    border-color: rgb(199 210 254);
+    box-shadow: 0 10px 24px -8px rgb(67 56 202 / 0.14);
+    transform: translateY(-1px);
+  }
+}
+
+.card-interactive:active {
+  transform: scale(0.99);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-interactive,
+  .card-interactive:hover,
+  .card-interactive:active,
+  .btn-primary-gradient {
+    transition: none;
+    transform: none;
+  }
+  .animate-pulse,
+  .animate-spin {
+    animation: none;
+  }
+}

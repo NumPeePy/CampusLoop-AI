@@ -1,0 +1,6 @@
+{
+  "name": "CampusLoop AI",
+  "description": "AI-powered college resource sharing, borrowing, exchange, and verified QR transaction ecosystem.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
